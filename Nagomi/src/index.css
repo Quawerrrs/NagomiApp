@@ -1,0 +1,14 @@
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: auto;
+  max-width: 38rem;
+  padding: 2rem;
+}
+.glow-purple { 
+  text-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7; 
+}
+.glow-subtle { 
+  text-shadow: 0 0 5px rgba(255,255,255,0.3); 
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nagomi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  
+ <body class="bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 min-h-screen flex items-center justify-center p-4 transition-all duration-500" id="theme-body">
+  
+  <!-- Bulles zen (GARDÉES) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+    <div class="absolute top-40 left-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+  </div>
+
+  <!-- CARTE SIMPLE ET PROPRE -->
+  <div class="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full transition-all duration-500" id="theme-card">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-gray-800" id="theme-title">Nagomi</h1>
+      <button onclick="toggleTheme()" class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition" id="theme-btn">
+        ☀️
+      </button>
+    </div>
+    
+    <form class="space-y-5">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2" id="theme-label">Pseudo:</label>
+        <input type="text" id="name" name="user_name" placeholder="Ton pseudo" 
+               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" />
+      </div>
+      
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2" id="theme-label">Mot de Passe:</label>
+        <input type="password" id="mail" name="user_mail" placeholder="Ton code" 
+               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" />
+      </div>
+      
+      <button type="button" onclick="checkLogin()" 
+              class="w-full bg-purple-500 text-white p-3 rounded-lg font-semibold hover:bg-purple-600 transition">
+        Entrer en Zone Zen
+      </button>
+    </form>
+
+    <!-- Discord SIMPLE -->
+    <div class="mt-6 pt-4 border-t border-gray-200">
+      <button type="button" onclick="discordLogin()" 
+              class="w-full flex items-center justify-center gap-2 bg-[#5865F2] text-white p-3 rounded-lg font-medium hover:bg-[#4752C4] transition">
+        <svg class="w-5 h-5" viewBox="0 0 127.14 96.36" fill="#fff"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1,10.85,5.18,77.7,77.7,0,0,0,16.57-5.18,105.15,105.15,0,0,0,52.41-16.72C129.77,56.6,127.84,32.65,107.7,8.07ZM42.45,65.69C36.18,65.69,31,61,31,54s5.18-11.66,11.52-11.66,11.45,8.41,11.45,11.66S48.84,65.69,42.45,65.69Zm42.89,0C78.72,65.69,73.53,61,73.53,54s5.18-11.66,11.52-11.66S96.57,46,96.57,54,91.34,65.69,84.95,65.69Z"/></svg>
+        Se connecter avec Discord
+      </button>
+    </div>
+  </div>
+
+  <!-- Animations bulles -->
+  <style>
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob { animation: blob 7s infinite; }
+    .animation-delay-2000 { animation-delay: 2s; }
+    .animation-delay-4000 { animation-delay: 4s; }
+  </style>
+
+  <!-- TES SCRIPTS (IDENTIQUES) -->
+  <script>
+    let isDark = false;
+
+    function toggleTheme() {
+  isDark = !isDark;
+  const body = document.getElementById('theme-body');
+  const card = document.getElementById('theme-card');
+  const title = document.getElementById('theme-title');
+  const labels = document.querySelectorAll('#theme-label');
+  const btn = document.getElementById('theme-btn');
+  
+  // BULLLES ADAPTATIVES
+  const bubbles = document.querySelectorAll('.animate-blob');
+  
+  if (isDark) {
+    // 🌙 SOMBRE = BULLLES VIOLET NOIR
+    body.className = 'bg-gradient-to-br from-gray-900 via-slate-900 to-black min-h-screen flex items-center justify-center p-4 transition-all duration-500';
+    card.className = 'bg-gray-900/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 max-w-md w-full transition-all duration-500 border border-gray-700/50';
+    title.className = 'text-2xl font-bold text-white glow-purple';
+    labels.forEach(label => label.className = 'block text-sm font-semibold text-gray-200 mb-2 glow-subtle');
+    btn.innerHTML = '🌙';
+    btn.className = 'w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-all duration-300 shadow-lg';
+    
+    // BULLLES SOMBRES
+    bubbles[0].className = 'absolute -top-40 -right-40 w-80 h-80 bg-purple-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob';
+    bubbles[1].className = 'absolute -bottom-40 -left-40 w-80 h-80 bg-pink-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob animation-delay-2000';
+    bubbles[2].className = 'absolute top-40 left-1/2 w-80 h-80 bg-blue-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob animation-delay-4000';
+    
+  } else {
+    // ☀️ CLAIR = BULLLES COLORÉES
+    body.className = 'bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 min-h-screen flex items-center justify-center p-4 transition-all duration-500';
+    card.className = 'bg-white rounded-2xl shadow-lg p-8 max-w-md w-full transition-all duration-500';
+    title.className = 'text-2xl font-bold text-gray-800';
+    labels.forEach(label => label.className = 'block text-sm font-semibold text-gray-700 mb-2');
+    btn.innerHTML = '☀️';
+    btn.className = 'w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition';
+    
+    // BULLLES COLORÉES
+    bubbles[0].className = 'absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob';
+    bubbles[1].className = 'absolute -bottom-40 -left-40 w-80 h-80 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000';
+    bubbles[2].className = 'absolute top-40 left-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000';
+  }
+}
+
+    function checkLogin() {
+      const name = document.getElementById('name').value;
+      const pass = document.getElementById('mail').value;
+      if (name === 'admin' && pass === '1234') {
+        window.electronAPI.loginSuccess();
+      } else {
+        alert('Pseudo: admin | Mot de passe: 1234');
+      }
+    }
+
+    function discordLogin() {
+      window.electronAPI.loginSuccess();
+    }
+  </script>
+  <script type="module" src="/src/renderer.js"></script>
+</body>
+</html>
